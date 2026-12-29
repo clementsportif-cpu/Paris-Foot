@@ -7,6 +7,8 @@
 <meta name="claude:search" content="Petite application mobile en français pour suivre des paris sur le football (SC Fribourg et neuf autres équipes) : le prochain adversaire s'affiche seul, on saisit deux cotes, la règle (Back ou Lay) et les gains sont calculés, les paris sont enregistrés automatiquement. Suivi du résultat, du ROI et d'une courbe cumulée, export et import CSV. Thème clair et sombre.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3d2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Paris foot">
 <style>
@@ -136,6 +138,17 @@ button{font:inherit;color:inherit}
   </div>
   <input type="file" id="fileImp" accept=".csv,.txt,text/csv,text/plain" hidden>
   <p id="syncSt"></p>
+</div>
+<div class="card" id="notifCard" hidden>
+  <b>🔔 Rappels 1 h avant les matchs</b>
+  <p class="mute" id="notifMsg" style="margin:6px 0 10px"></p>
+  <button class="btn pri" id="notifGo" style="width:100%">Activer les notifications</button>
+  <div id="notifOut" hidden>
+    <p class="mute" style="margin:12px 0 6px">Dernière étape, à faire une seule fois : dans GitHub, ouvre <b>Settings &gt; Secrets and variables &gt; Actions &gt; New repository secret</b> et crée ces 3 secrets, un par un (nom exact, puis la valeur copiée ici).</p>
+    <label class="mute">VAPID_PUBLIC_KEY</label><textarea id="nPub" rows="2" readonly style="width:100%"></textarea><button class="btn small" data-copy="nPub" style="width:100%">Copier</button>
+    <label class="mute">VAPID_PRIVATE_KEY (secrète : ne la partage avec personne)</label><textarea id="nPriv" rows="2" readonly style="width:100%"></textarea><button class="btn small" data-copy="nPriv" style="width:100%">Copier</button>
+    <label class="mute">PUSH_SUBSCRIPTION</label><textarea id="nSub" rows="4" readonly style="width:100%"></textarea><button class="btn small" data-copy="nSub" style="width:100%">Copier</button>
+  </div>
 </div>
 <div class="card note">
   <b>À savoir</b>
@@ -568,7 +581,7 @@ function mergeFound(){
 const upcomingOf=t=>FIX.filter(m=>m.team===t&&m.t+3*3600e3>Date.now()).length;
 const needSearch=()=>TEAMS.filter(t=>upcomingOf(t)===0);
 function srchUi(){
-  const n=needSearch();$("srch").hidden=false;
+  const n=needSearch();if(!(window.claude&&window.claude.use)){$("srch").hidden=true;return}$("srch").hidden=false;
   $("srchGo").disabled=srchBusy;
   $("srchGo").textContent=srchBusy?"Recherche en cours…":"🔎 Chercher les prochains matchs de championnat";
   if(!srchBusy&&!$("srchMsg").dataset.keep)$("srchMsg").textContent=n.length?"Sans match prévu : "+n.join(", ")+".":"";
@@ -618,6 +631,41 @@ loadLocal();auto=cur=nextIdx();loadFound();auto=cur=nextIdx();showMatch();render
 if(window.claude&&window.claude.use&&needSearch().length&&Date.now()-found.at>DAY)setTimeout(()=>searchFixtures(false),1500);
 if(window.claude&&window.claude.use)initRemote();
 setInterval(()=>{const n=nextIdx();if(n!==auto&&cur===auto&&!custom&&!(document.activeElement&&/^f[FOS]$/.test(document.activeElement.id))){auto=cur=n;showMatch()}else auto=n},60000);
+
+// ---------- Notifications push (GitHub Pages)
+(function(){
+  const card=$("notifCard"),msg=$("notifMsg"),go=$("notifGo");
+  const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  const unb64=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");s+="=".repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+  if(window.claude&&window.claude.use)return;
+  card.hidden=false;
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+    msg.textContent="Ce navigateur ne gère pas les notifications. Sur iPhone, ajoute d'abord le site à l'écran d'accueil (Partager > Sur l'écran d'accueil) puis ouvre-le depuis l'icône.";go.disabled=true;return}
+  msg.textContent="Active les notifications sur cet appareil. Sur iPhone, le site doit d'abord être ajouté à l'écran d'accueil.";
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const t=$(b.dataset.copy);t.select();try{await navigator.clipboard.writeText(t.value);b.textContent="Copié ✓"}catch(e){document.execCommand&&document.execCommand("copy");b.textContent="Copié ?"}});
+  async function keys(){
+    let k=null;try{k=JSON.parse(localStorage.getItem("scf_vapid")||"null")}catch(e){}
+    if(k&&k.pub&&k.priv)return k;
+    const kp=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+    const j=await crypto.subtle.exportKey("jwk",kp.privateKey);
+    const pub=new Uint8Array(65);pub[0]=4;pub.set(unb64(j.x),1);pub.set(unb64(j.y),33);
+    k={pub:b64(pub),priv:j.d};try{localStorage.setItem("scf_vapid",JSON.stringify(k))}catch(e){}
+    return k}
+  go.onclick=async()=>{
+    go.disabled=true;msg.textContent="Activation en cours…";
+    try{
+      const perm=await Notification.requestPermission();
+      if(perm!=="granted"){msg.textContent="Notifications refusées. Autorise-les dans les réglages du navigateur puis réessaie.";go.disabled=false;return}
+      const k=await keys();
+      const reg=await navigator.serviceWorker.register("sw.js");await navigator.serviceWorker.ready;
+      let sub=await reg.pushManager.getSubscription();
+      if(sub){const cur=sub.options&&sub.options.applicationServerKey;if(cur&&b64(cur)!==k.pub){await sub.unsubscribe();sub=null}}
+      if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64(k.pub)});
+      $("nPub").value=k.pub;$("nPriv").value=k.priv;$("nSub").value=JSON.stringify(sub.toJSON());
+      $("notifOut").hidden=false;msg.textContent="Notifications activées sur cet appareil. Termine avec les 3 secrets ci-dessous.";go.textContent="Régénérer l'abonnement";go.disabled=false;
+    }catch(e){msg.textContent="Échec de l'activation : "+(e&&e.message||e);go.disabled=false}
+  };
+})();
 </script>
 </body>
 </html>

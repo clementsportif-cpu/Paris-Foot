@@ -1,0 +1,41 @@
+name: Rappels
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Envoyer une notification de test"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rappels
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save web-push@3
+      - name: Envoyer les rappels
+        run: node scripts/send.mjs
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+          TEST: ${{ inputs.test }}
+      - name: Enregistrer l'état des rappels
+        run: |
+          git config user.name "rappels-bot"
+          git config user.email "rappels-bot@users.noreply.github.com"
+          git add sent.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "État des rappels" && git push)

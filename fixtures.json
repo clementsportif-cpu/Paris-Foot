@@ -1,0 +1,1605 @@
+{
+ "updated": "2026-12-29T21:46:38.389Z",
+ "matches": [
+  {
+   "key": "s2627-m1",
+   "team": "Fribourg",
+   "opp": "Werder Brême",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2026-08-30T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m2",
+   "team": "Fribourg",
+   "opp": "Paderborn",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2026-09-05T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m3",
+   "team": "Fribourg",
+   "opp": "Mönchengladbach",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2026-09-12T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m4",
+   "team": "Fribourg",
+   "opp": "Eintracht Francfort",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2026-09-19T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m5",
+   "team": "Fribourg",
+   "opp": "Schalke 04",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2026-10-11T15:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m6",
+   "team": "Fribourg",
+   "opp": "Bayer Leverkusen",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2026-10-18T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m7",
+   "team": "Fribourg",
+   "opp": "Bayern Munich",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2026-10-25T16:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m8",
+   "team": "Fribourg",
+   "opp": "Augsbourg",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2026-10-31T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m9",
+   "team": "Fribourg",
+   "opp": "Union Berlin",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2026-11-08T16:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m10",
+   "team": "Fribourg",
+   "opp": "Elversberg",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2026-11-21T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m11",
+   "team": "Fribourg",
+   "opp": "RB Leipzig",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2026-11-29T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m12",
+   "team": "Fribourg",
+   "opp": "Hoffenheim",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2026-12-05T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m13",
+   "team": "Fribourg",
+   "opp": "Mayence",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2026-12-13T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m14",
+   "team": "Fribourg",
+   "opp": "VfB Stuttgart",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2026-12-20T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2026-12-22",
+   "team": "Sporting",
+   "opp": "Estoril Praia",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2026-12-22T20:45:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2026-12-26",
+   "team": "Union SG",
+   "opp": "Standard de Liège",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2026-12-26T19:45:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2026-12-27",
+   "team": "Saint-Trond",
+   "opp": "Anderlecht",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2026-12-27T12:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2026-12-29",
+   "team": "Sporting",
+   "opp": "Benfica",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2026-12-29T20:45:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-01-02",
+   "team": "Sporting",
+   "opp": "Santa Clara",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2027-01-02T20:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m15",
+   "team": "Fribourg",
+   "opp": "Cologne",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-01-09T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-01-09",
+   "team": "Club América",
+   "opp": "Necaxa",
+   "home": true,
+   "comp": "Liga MX",
+   "t": "2027-01-10T01:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "s2627-m16",
+   "team": "Fribourg",
+   "opp": "Hambourg",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2027-01-13T19:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-01-15",
+   "team": "Galatasaray",
+   "opp": "Gaziantep Futbol Kulübü",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-01-15T17:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-clubamrica-2027-01-15",
+   "team": "Club América",
+   "opp": "Tijuana",
+   "home": false,
+   "comp": "Liga MX",
+   "t": "2027-01-16T03:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "s2627-m17",
+   "team": "Fribourg",
+   "opp": "Borussia Dortmund",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-01-16T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-01-16",
+   "team": "Union SG",
+   "opp": "RAAL La Louvière",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-01-16T17:15:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-01-16",
+   "team": "Lugano",
+   "opp": "BSC Young Boys",
+   "home": false,
+   "comp": "Super League",
+   "t": "2027-01-16T19:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-01-16",
+   "team": "Sporting",
+   "opp": "Estrela Amadora",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2027-01-16T20:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-01-17",
+   "team": "Saint-Trond",
+   "opp": "Standard de Liège",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-01-17T12:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-trabzonspor-2027-01-17",
+   "team": "Trabzonspor",
+   "opp": "Erzurumspor Fk",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-01-17T13:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-01-22",
+   "team": "Trabzonspor",
+   "opp": "Kasimpaşa",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-01-22T17:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "s2627-m18",
+   "team": "Fribourg",
+   "opp": "Werder Brême",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-01-22T19:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-01-23",
+   "team": "Galatasaray",
+   "opp": "Arca Çorum Fk",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-01-23T13:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-sainttrond-2027-01-23",
+   "team": "Saint-Trond",
+   "opp": "OH Leuven",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-01-23T15:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-01-23",
+   "team": "Club América",
+   "opp": "León",
+   "home": true,
+   "comp": "Liga MX",
+   "t": "2027-01-24T01:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-sporting-2027-01-24",
+   "team": "Sporting",
+   "opp": "Vitória SC",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2027-01-24T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-01-24",
+   "team": "Union SG",
+   "opp": "Beveren",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-01-24T15:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-01-24",
+   "team": "Lugano",
+   "opp": "Sion",
+   "home": true,
+   "comp": "Super League",
+   "t": "2027-01-24T15:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m19",
+   "team": "Fribourg",
+   "opp": "Paderborn",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2027-01-30T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-trabzonspor-2027-01-30",
+   "team": "Trabzonspor",
+   "opp": "Istanbul Başakşehir Fk",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-01-30T16:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-lugano-2027-01-30",
+   "team": "Lugano",
+   "opp": "Lausanne-Sport",
+   "home": true,
+   "comp": "Super League",
+   "t": "2027-01-30T17:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-01-30",
+   "team": "Club América",
+   "opp": "Santos",
+   "home": true,
+   "comp": "Liga MX",
+   "t": "2027-01-31T01:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-sporting-2027-01-31",
+   "team": "Sporting",
+   "opp": "Alverca",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2027-01-31T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-01-31",
+   "team": "Union SG",
+   "opp": "Zulte Waregem",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-01-31T15:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-01-31",
+   "team": "Galatasaray",
+   "opp": "Erzurumspor Fk",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-01-31T16:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-sainttrond-2027-01-31",
+   "team": "Saint-Trond",
+   "opp": "Mechelen",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-01-31T18:15:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-02-05",
+   "team": "Club América",
+   "opp": "Puebla",
+   "home": false,
+   "comp": "Liga MX",
+   "t": "2027-02-06T03:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "s2627-m20",
+   "team": "Fribourg",
+   "opp": "Mönchengladbach",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-02-06T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-trabzonspor-2027-02-07",
+   "team": "Trabzonspor",
+   "opp": "Amed Sportif Faaliyetler",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-02-07T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-02-07",
+   "team": "Galatasaray",
+   "opp": "Göztepe",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-02-07T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-02-07",
+   "team": "Sporting",
+   "opp": "Rio Ave FC",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2027-02-07T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-02-07",
+   "team": "Union SG",
+   "opp": "Saint-Trond",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-02-07T15:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-02-07",
+   "team": "Saint-Trond",
+   "opp": "Union SG",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-02-07T15:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-02-07",
+   "team": "Lugano",
+   "opp": "Servette FC",
+   "home": false,
+   "comp": "Super League",
+   "t": "2027-02-07T15:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m21",
+   "team": "Fribourg",
+   "opp": "Eintracht Francfort",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2027-02-13T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-02-13",
+   "team": "Saint-Trond",
+   "opp": "Gent",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-02-13T19:45:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-02-13",
+   "team": "Club América",
+   "opp": "Querétaro",
+   "home": true,
+   "comp": "Liga MX",
+   "t": "2027-02-14T03:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-02-14",
+   "team": "Trabzonspor",
+   "opp": "Gençlerbirliği",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-02-14T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-02-14",
+   "team": "Galatasaray",
+   "opp": "Istanbul Başakşehir Fk",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-02-14T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-02-14",
+   "team": "Sporting",
+   "opp": "CD Nacional",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2027-02-14T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-02-14",
+   "team": "Union SG",
+   "opp": "Lommel SK",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-02-14T12:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-02-14",
+   "team": "Lugano",
+   "opp": "Bâle",
+   "home": true,
+   "comp": "Super League",
+   "t": "2027-02-14T13:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m22",
+   "team": "Fribourg",
+   "opp": "Schalke 04",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-02-20T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-trabzonspor-2027-02-21",
+   "team": "Trabzonspor",
+   "opp": "Tümosan Konyaspor",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-02-21T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-02-21",
+   "team": "Galatasaray",
+   "opp": "Kocaelispor",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-02-21T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-02-21",
+   "team": "Sporting",
+   "opp": "Famalicão",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2027-02-21T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-02-21",
+   "team": "Union SG",
+   "opp": "KVC Westerlo",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-02-21T12:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-02-21",
+   "team": "Lugano",
+   "opp": "Thoune",
+   "home": false,
+   "comp": "Super League",
+   "t": "2027-02-21T15:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-02-21",
+   "team": "Saint-Trond",
+   "opp": "Cercle Brugge",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-02-21T18:15:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-02-21",
+   "team": "Club América",
+   "opp": "Atlético San Luis",
+   "home": false,
+   "comp": "Liga MX",
+   "t": "2027-02-22T02:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "s2627-m23",
+   "team": "Fribourg",
+   "opp": "Bayer Leverkusen",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2027-02-27T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-02-27",
+   "team": "Club América",
+   "opp": "Cruz Azul",
+   "home": true,
+   "comp": "Liga MX",
+   "t": "2027-02-28T03:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-02-28",
+   "team": "Trabzonspor",
+   "opp": "Galatasaray",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-02-28T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-02-28",
+   "team": "Galatasaray",
+   "opp": "Trabzonspor",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-02-28T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-02-28",
+   "team": "Sporting",
+   "opp": "Arouca",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2027-02-28T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-02-28",
+   "team": "Union SG",
+   "opp": "Genk",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-02-28T12:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-02-28",
+   "team": "Lugano",
+   "opp": "Grasshopper Club Zurich",
+   "home": true,
+   "comp": "Super League",
+   "t": "2027-02-28T15:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-02-28",
+   "team": "Saint-Trond",
+   "opp": "RAAL La Louvière",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-02-28T18:15:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m24",
+   "team": "Fribourg",
+   "opp": "Bayern Munich",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-03-02T17:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-03-04",
+   "team": "Lugano",
+   "opp": "Servette FC",
+   "home": false,
+   "comp": "Super League",
+   "t": "2027-03-04T19:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-03-05",
+   "team": "Saint-Trond",
+   "opp": "Royal Antwerp FC",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-03-05T19:45:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m25",
+   "team": "Fribourg",
+   "opp": "Augsbourg",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2027-03-06T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-03-06",
+   "team": "Club América",
+   "opp": "Atlas",
+   "home": true,
+   "comp": "Liga MX",
+   "t": "2027-03-07T01:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-03-07",
+   "team": "Trabzonspor",
+   "opp": "Samsunspor",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-03-07T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-03-07",
+   "team": "Galatasaray",
+   "opp": "Kasimpaşa",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-03-07T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-03-07",
+   "team": "Sporting",
+   "opp": "SC Braga",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2027-03-07T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-03-07",
+   "team": "Lugano",
+   "opp": "Lausanne-Sport",
+   "home": false,
+   "comp": "Super League",
+   "t": "2027-03-07T13:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-03-07",
+   "team": "Union SG",
+   "opp": "Standard de Liège",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-03-07T17:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m26",
+   "team": "Fribourg",
+   "opp": "Union Berlin",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-03-13T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-03-13",
+   "team": "Club América",
+   "opp": "Toluca",
+   "home": false,
+   "comp": "Liga MX",
+   "t": "2027-03-14T01:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-03-14",
+   "team": "Trabzonspor",
+   "opp": "Beşiktaş",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-03-14T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-03-14",
+   "team": "Galatasaray",
+   "opp": "Gençlerbirliği",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-03-14T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-03-14",
+   "team": "Sporting",
+   "opp": "Académico",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2027-03-14T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-03-14",
+   "team": "Saint-Trond",
+   "opp": "Genk",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-03-14T12:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-03-14",
+   "team": "Union SG",
+   "opp": "Cercle Brugge",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-03-14T15:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-03-14",
+   "team": "Lugano",
+   "opp": "Saint-Gall 1879",
+   "home": true,
+   "comp": "Super League",
+   "t": "2027-03-14T15:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "s2627-m27",
+   "team": "Fribourg",
+   "opp": "Elversberg",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2027-03-20T14:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-03-20",
+   "team": "Club América",
+   "opp": "Pachuca",
+   "home": false,
+   "comp": "Liga MX",
+   "t": "2027-03-20T23:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-03-21",
+   "team": "Trabzonspor",
+   "opp": "Çaykur Rizespor",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-03-21T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-03-21",
+   "team": "Galatasaray",
+   "opp": "Fenerbahçe",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-03-21T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-03-21",
+   "team": "Sporting",
+   "opp": "Casa Pia AC",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2027-03-21T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-03-21",
+   "team": "Union SG",
+   "opp": "OH Leuven",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-03-21T15:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-03-21",
+   "team": "Lugano",
+   "opp": "Vaduz",
+   "home": true,
+   "comp": "Super League",
+   "t": "2027-03-21T15:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-03-21",
+   "team": "Saint-Trond",
+   "opp": "Beveren",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-03-21T18:15:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-04-02",
+   "team": "Union SG",
+   "opp": "Mechelen",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-04-02T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-04-02",
+   "team": "Saint-Trond",
+   "opp": "Standard de Liège",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-04-02T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "s2627-m28",
+   "team": "Fribourg",
+   "opp": "RB Leipzig",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-04-03T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-04-03",
+   "team": "Lugano",
+   "opp": "BSC Young Boys",
+   "home": false,
+   "comp": "Super League",
+   "t": "2027-04-03T18:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-trabzonspor-2027-04-04",
+   "team": "Trabzonspor",
+   "opp": "Gaziantep Futbol Kulübü",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-04-04T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-04-04",
+   "team": "Galatasaray",
+   "opp": "Tümosan Konyaspor",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-04-04T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-04-04",
+   "team": "Sporting",
+   "opp": "Moreirense FC",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2027-04-04T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-04-04",
+   "team": "Club América",
+   "opp": "Atlante",
+   "home": true,
+   "comp": "Liga MX",
+   "t": "2027-04-05T02:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-unionsg-2027-04-09",
+   "team": "Union SG",
+   "opp": "RAAL La Louvière",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-04-09T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-04-09",
+   "team": "Saint-Trond",
+   "opp": "Sporting Charleroi",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-04-09T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "s2627-m29",
+   "team": "Fribourg",
+   "opp": "Hoffenheim",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-04-10T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-04-10",
+   "team": "Club América",
+   "opp": "Chivas",
+   "home": false,
+   "comp": "Liga MX",
+   "t": "2027-04-11T03:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-04-11",
+   "team": "Trabzonspor",
+   "opp": "Corendon Alanyaspor",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-04-11T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-04-11",
+   "team": "Galatasaray",
+   "opp": "Amed Sportif Faaliyetler",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-04-11T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-04-11",
+   "team": "Sporting",
+   "opp": "Porto",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2027-04-11T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-04-11",
+   "team": "Lugano",
+   "opp": "Lucerne",
+   "home": true,
+   "comp": "Super League",
+   "t": "2027-04-11T12:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-04-16",
+   "team": "Union SG",
+   "opp": "Royal Antwerp FC",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-04-16T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-04-16",
+   "team": "Saint-Trond",
+   "opp": "KVC Westerlo",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-04-16T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "s2627-m30",
+   "team": "Fribourg",
+   "opp": "Mayence",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2027-04-17T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-04-17",
+   "team": "Club América",
+   "opp": "Monterrey",
+   "home": false,
+   "comp": "Liga MX",
+   "t": "2027-04-18T03:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-04-18",
+   "team": "Trabzonspor",
+   "opp": "Eyüpspor",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-04-18T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-04-18",
+   "team": "Galatasaray",
+   "opp": "Samsunspor",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-04-18T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-04-18",
+   "team": "Sporting",
+   "opp": "Marítimo",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2027-04-18T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-04-18",
+   "team": "Lugano",
+   "opp": "Sion",
+   "home": false,
+   "comp": "Super League",
+   "t": "2027-04-18T12:00:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-04-23",
+   "team": "Union SG",
+   "opp": "Club Brugge",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-04-23T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-04-23",
+   "team": "Saint-Trond",
+   "opp": "Lommel SK",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-04-23T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-lugano-2027-04-24",
+   "team": "Lugano",
+   "opp": "Zurich",
+   "home": true,
+   "comp": "Super League",
+   "t": "2027-04-24T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "s2627-m31",
+   "team": "Fribourg",
+   "opp": "VfB Stuttgart",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-04-24T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-04-24",
+   "team": "Club América",
+   "opp": "Pumas",
+   "home": true,
+   "comp": "Liga MX",
+   "t": "2027-04-25T03:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-04-25",
+   "team": "Trabzonspor",
+   "opp": "Göztepe",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-04-25T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-04-25",
+   "team": "Galatasaray",
+   "opp": "Beşiktaş",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-04-25T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-04-25",
+   "team": "Sporting",
+   "opp": "Gil Vicente FC",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2027-04-25T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-04-30",
+   "team": "Union SG",
+   "opp": "Kortrijk",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-04-30T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-04-30",
+   "team": "Saint-Trond",
+   "opp": "Anderlecht",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-04-30T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-05-01",
+   "team": "Club América",
+   "opp": "Santos",
+   "home": false,
+   "comp": "Liga MX",
+   "t": "2027-05-02T03:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-05-02",
+   "team": "Trabzonspor",
+   "opp": "Arca Çorum Fk",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-05-02T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-05-02",
+   "team": "Galatasaray",
+   "opp": "Çaykur Rizespor",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-05-02T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-05-02",
+   "team": "Sporting",
+   "opp": "Estoril Praia",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2027-05-02T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-05-07",
+   "team": "Union SG",
+   "opp": "Anderlecht",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-05-07T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-05-07",
+   "team": "Saint-Trond",
+   "opp": "Zulte Waregem",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-05-07T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "s2627-m32",
+   "team": "Fribourg",
+   "opp": "Cologne",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2027-05-08T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-clubamrica-2027-05-08",
+   "team": "Club América",
+   "opp": "Tigres",
+   "home": true,
+   "comp": "Liga MX",
+   "t": "2027-05-09T01:00:00.000Z",
+   "noTime": false,
+   "approx": true
+  },
+  {
+   "key": "e-trabzonspor-2027-05-09",
+   "team": "Trabzonspor",
+   "opp": "Fenerbahçe",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-05-09T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-05-09",
+   "team": "Galatasaray",
+   "opp": "Eyüpspor",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-05-09T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-05-09",
+   "team": "Sporting",
+   "opp": "Benfica",
+   "home": true,
+   "comp": "Liga Portugal",
+   "t": "2027-05-09T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-05-14",
+   "team": "Union SG",
+   "opp": "Gent",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-05-14T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-05-14",
+   "team": "Saint-Trond",
+   "opp": "Club Brugge",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-05-14T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "s2627-m33",
+   "team": "Fribourg",
+   "opp": "Hambourg",
+   "home": false,
+   "comp": "Bundesliga",
+   "t": "2027-05-15T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-trabzonspor-2027-05-16",
+   "team": "Trabzonspor",
+   "opp": "Kocaelispor",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-05-16T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-05-16",
+   "team": "Galatasaray",
+   "opp": "Corendon Alanyaspor",
+   "home": false,
+   "comp": "Süper Lig",
+   "t": "2027-05-16T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sporting-2027-05-16",
+   "team": "Sporting",
+   "opp": "Santa Clara",
+   "home": false,
+   "comp": "Liga Portugal",
+   "t": "2027-05-16T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-unionsg-2027-05-21",
+   "team": "Union SG",
+   "opp": "Sporting Charleroi",
+   "home": true,
+   "comp": "Pro League",
+   "t": "2027-05-21T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-sainttrond-2027-05-21",
+   "team": "Saint-Trond",
+   "opp": "Kortrijk",
+   "home": false,
+   "comp": "Pro League",
+   "t": "2027-05-21T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "s2627-m34",
+   "team": "Fribourg",
+   "opp": "Borussia Dortmund",
+   "home": true,
+   "comp": "Bundesliga",
+   "t": "2027-05-22T13:30:00.000Z",
+   "noTime": false,
+   "approx": false
+  },
+  {
+   "key": "e-trabzonspor-2027-05-23",
+   "team": "Trabzonspor",
+   "opp": "Erzurumspor Fk",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-05-23T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  },
+  {
+   "key": "e-galatasaray-2027-05-23",
+   "team": "Galatasaray",
+   "opp": "Gaziantep Futbol Kulübü",
+   "home": true,
+   "comp": "Süper Lig",
+   "t": "2027-05-23T11:00:00.000Z",
+   "noTime": true,
+   "approx": false
+  }
+ ]
+}
