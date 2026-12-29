@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Suivi paris foot</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Petite application mobile en français pour suivre des paris sur le football (SC Fribourg et neuf autres équipes) : le prochain adversaire s'affiche seul, on saisit deux cotes, la règle (Back ou Lay) et les gains sont calculés, les paris sont enregistrés automatiquement. Suivi du résultat, du ROI et d'une courbe cumulée, export et import CSV. Thème clair et sombre.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Paris foot">
+<style>
+:root{--bg:#f4f5f2;--card:#fff;--ink:#14201b;--mute:#5d6b64;--line:#dfe3de;--accent:#0f6b4a;--accent-ink:#fff;--pos:#0f7a3d;--neg:#c0322b;--warn:#8a5a00;--warnbg:#fff3d6;--field:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1411;--card:#18211c;--ink:#e8efea;--mute:#98a79f;--line:#2a3730;--accent:#3fbf8a;--accent-ink:#04150e;--pos:#4fd18a;--neg:#ff7a70;--warn:#f2c46b;--warnbg:#2b2410;--field:#101814}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:560px;margin:0 auto;padding:14px 14px 8px}
+h1{font-size:19px;margin:6px 2px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.mute{color:var(--mute);font-size:14px}
+button{font:inherit;color:inherit}
+</style>
+</head>
+<body>
+<main>
+
+<section id="tabMatch">
+<style>
+.mhead{display:flex;align-items:center;gap:8px}
+.mhead .mid{flex:1;text-align:center}
+.mhead .vs{font-size:22px;font-weight:700;line-height:1.2}
+.mhead .when{color:var(--mute);font-size:14px;margin-top:2px}
+.arrow{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);margin-top:6px}
+#otherOpp{display:block;width:100%;height:48px;margin-top:8px;font:inherit;font-size:16px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink)}
+.up{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:46px;margin-top:6px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;font-size:15px}
+.up small{color:var(--mute);white-space:nowrap}
+#fTeam{width:100%;height:46px;margin-bottom:10px;font:inherit;font-size:16px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink)}
+#otherM{display:block;width:100%;height:48px;margin-top:12px;font:inherit;font-size:16px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink)}
+.back-next{display:block;margin:8px auto 0;background:none;border:0;color:var(--accent);font-size:15px;text-decoration:underline;cursor:pointer}
+.field{display:block;margin-bottom:12px}
+.field>span{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.field input{width:100%;height:56px;font:inherit;font-size:24px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink)}
+.field input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.field input:disabled{opacity:.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#fOwrap.dim{opacity:.45}
+.verdict{border-radius:16px;padding:16px;border:2px solid var(--line);background:var(--card);margin-bottom:10px}
+.verdict .big{font-size:23px;font-weight:700}
+.verdict.back,.verdict.lay{border-color:var(--accent)}
+.verdict.none{border-color:var(--mute)}
+.verdict dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0}
+.verdict dt{color:var(--mute)}.verdict dd{margin:0;text-align:right;font-weight:600}
+.saved{font-size:15px;text-align:center;min-height:22px;color:var(--mute)}
+.saved.ok{color:var(--pos)}
+.minote{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+</style>
+<h1>Nouveau match</h1>
+<div class="card">
+  <div class="mhead">
+    <button class="arrow" id="prevM" aria-label="Match précédent">‹</button>
+    <div class="mid"><div class="vs" id="vs"></div><div class="when" id="when"></div><span class="tag" id="mtag"></span></div>
+    <button class="arrow" id="nextM" aria-label="Match suivant">›</button>
+  </div>
+  <button class="back-next" id="toNext" hidden>↺ Revenir au prochain match</button>
+  <div id="upc"></div>
+  <div id="srch" hidden>
+    <button class="back-next" id="srchGo">🔎 Chercher les prochains matchs de championnat</button>
+    <div class="mute" id="srchMsg" style="text-align:center;margin-top:4px"></div>
+  </div>
+  <button class="back-next" id="addM">＋ Match d'une autre équipe</button>
+  <div id="addPanel" hidden>
+    <select id="otherM" aria-label="Équipe sur laquelle tu paries"></select>
+    <input id="otherOpp" placeholder="Adversaire (ex. Anderlecht)" autocomplete="off">
+    <button class="btn pri" id="otherGo" style="width:100%;margin-top:8px">Ouvrir ce match</button>
+  </div>
+</div>
+<div class="card">
+  <div class="row2">
+    <label class="field"><span id="fFlab">Cote Fribourg</span><input id="fF" inputmode="decimal" autocomplete="off" placeholder="1,85"></label>
+    <label class="field" id="fOwrap"><span id="fOlab">Cote adversaire</span><input id="fO" inputmode="decimal" autocomplete="off" placeholder="3,40"></label>
+  </div>
+  <label class="field" style="margin-bottom:0"><span>Mise (€)</span><input id="fS" inputmode="decimal" autocomplete="off"></label>
+</div>
+<div class="verdict none" id="verdict"></div>
+<div class="saved" id="savedMsg"></div>
+<p class="minote">Les gains sont petits et fréquents, les pertes plus rares mais plus grosses (jusqu'à environ 300 € par match). Réserve conseillée : 400 € minimum.</p>
+</section>
+
+<section id="tabTrack" style="margin-top:22px">
+<style>
+.big-total{font-size:34px;font-weight:800;line-height:1.1}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.kpis div span{display:block;font-size:13px;color:var(--mute)}
+.kpis div b{font-size:19px}
+#spark{width:100%;height:84px;margin-top:12px;display:block}
+.bet{border-top:1px solid var(--line);padding:12px 0}
+.bet:first-child{border-top:0;padding-top:0}
+.bet .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.bet .name{font-weight:700;font-size:18px}
+.bet .sub{color:var(--mute);font-size:14px;margin-top:2px}
+.bet .g{font-weight:800;font-size:19px;white-space:nowrap}
+.res3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.btn{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;padding:6px 8px;font-size:16px;font-weight:600}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{min-height:44px;font-size:15px;font-weight:500}
+.btn.danger{color:var(--neg)}
+.acts{display:flex;gap:8px;margin-top:10px}.acts .btn{flex:1}
+.warnbox{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+.note ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+.note li{margin:4px 0}
+.empty{color:var(--mute);text-align:center;padding:18px 0}
+#syncSt{font-size:13px;color:var(--mute);text-align:center;margin:0 0 12px}
+</style>
+<h1>Suivi</h1>
+<div class="card">
+  <select id="fTeam" aria-label="Filtrer par équipe"></select>
+  <div class="mute">Résultat total</div>
+  <div class="big-total" id="tTotal">0,00 €</div>
+  <svg id="spark" viewBox="0 0 300 84" preserveAspectRatio="none" role="img" aria-label="Courbe du résultat cumulé" hidden></svg>
+  <div class="kpis">
+    <div><span>ROI</span><b id="kRoi">–</b></div>
+    <div><span>Paris réglés</span><b id="kN">0</b></div>
+    <div><span>Réserve (400 € + résultat)</span><b id="kRes">400,00 €</b></div>
+    <div><span>Risque en cours</span><b id="kRisk">0,00 €</b></div>
+  </div>
+  <div class="warnbox" id="kWarn" hidden></div>
+</div>
+<div class="card" id="list"></div>
+<div class="card">
+  <div class="acts" style="margin-top:0">
+    <button class="btn small" id="bExp">Exporter en CSV</button>
+    <button class="btn small" id="bImp">Importer un CSV</button>
+  </div>
+  <input type="file" id="fileImp" accept=".csv,.txt,text/csv,text/plain" hidden>
+  <p id="syncSt"></p>
+</div>
+<div class="card note">
+  <b>À savoir</b>
+  <ul>
+    <li>Pas de gain garanti : gains petits et fréquents, pertes plus rares mais plus grosses (jusqu'à environ 300 € par match). Prévoir une réserve d'au moins 400 €.</li>
+    <li>Les calculs du test reposent sur les cotes de clôture ; parier plus tôt donne d'autres cotes et d'autres résultats.</li>
+    <li>Il faut de la liquidité sur l'exchange, surtout pour les gros Lay.</li>
+    <li>La règle n'est validée que sur Fribourg, pas sur les autres équipes.</li>
+    <li>Le calendrier intégré est celui de la Bundesliga 2026/27 (hors coupes).</li>
+  </ul>
+</div>
+</section>
+
+</main>
+
+
+<div id="modal" hidden>
+<style>
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+#modal[hidden]{display:none}
+#modal .box{background:var(--card);border-radius:18px;padding:18px;max-width:420px;width:100%;max-height:85vh;overflow:auto}
+#modal textarea{width:100%;height:160px;font:13px monospace;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:15px;z-index:30;max-width:90%}
+#toast[hidden]{display:none}
+</style>
+<div class="box" id="modalBox"></div>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+"use strict";
+// ---------- Calendrier Bundesliga 2026/27 (SC Fribourg) : [journée, coup d'envoi, domicile?, adversaire]
+const FRI=[
+[1,"2026-08-30T15:30+02:00",1,"Werder Brême"],[2,"2026-09-05T15:30+02:00",0,"Paderborn"],[3,"2026-09-12T15:30+02:00",1,"Mönchengladbach"],
+[4,"2026-09-19T15:30+02:00",0,"Eintracht Francfort"],[5,"2026-10-11T17:30+02:00",1,"Schalke 04"],[6,"2026-10-18T15:30+02:00",0,"Bayer Leverkusen"],
+[7,"2026-10-25T17:30+01:00",1,"Bayern Munich"],[8,"2026-10-31T15:30+01:00",0,"Augsbourg"],[9,"2026-11-08T17:30+01:00",1,"Union Berlin"],
+[10,"2026-11-21T15:30+01:00",0,"Elversberg"],[11,"2026-11-29T15:30+01:00",1,"RB Leipzig"],[12,"2026-12-05T15:30+01:00",1,"Hoffenheim"],
+[13,"2026-12-13T15:30+01:00",0,"Mayence"],[14,"2026-12-20T15:30+01:00",1,"VfB Stuttgart"],[15,"2027-01-09T15:30+01:00",0,"Cologne"],
+[16,"2027-01-13T20:30+01:00",1,"Hambourg"],[17,"2027-01-16T15:30+01:00",0,"Borussia Dortmund"],[18,"2027-01-22T20:30+01:00",0,"Werder Brême"],
+[19,"2027-01-30T15:30+01:00",1,"Paderborn"],[20,"2027-02-06T15:30+01:00",0,"Mönchengladbach"],[21,"2027-02-13T15:30+01:00",1,"Eintracht Francfort"],
+[22,"2027-02-20T15:30+01:00",0,"Schalke 04"],[23,"2027-02-27T15:30+01:00",1,"Bayer Leverkusen"],[24,"2027-03-02T18:30+01:00",0,"Bayern Munich"],
+[25,"2027-03-06T15:30+01:00",1,"Augsbourg"],[26,"2027-03-13T15:30+01:00",0,"Union Berlin"],[27,"2027-03-20T15:30+01:00",1,"Elversberg"],
+[28,"2027-04-03T15:30+02:00",0,"RB Leipzig"],[29,"2027-04-10T15:30+02:00",0,"Hoffenheim"],[30,"2027-04-17T15:30+02:00",1,"Mayence"],
+[31,"2027-04-24T15:30+02:00",0,"VfB Stuttgart"],[32,"2027-05-08T15:30+02:00",1,"Cologne"],[33,"2027-05-15T15:30+02:00",0,"Hambourg"],
+[34,"2027-05-22T15:30+02:00",1,"Borussia Dortmund"]
+].map(([md,iso,home,opp])=>({team:"Fribourg",comp:"Bundesliga",md,t:new Date(iso).getTime(),home:!!home,opp,key:"s2627-m"+md}));
+// Autres équipes : calendriers de CHAMPIONNAT trouvés sur le web (au 22/12/2026). noTime = heure pas encore annoncée ; approx = fuseau supposé.
+const mk=(team,iso,home,opp,comp,o)=>Object.assign({team,t:new Date(iso).getTime(),home,opp,comp,key:"e-"+team.toLowerCase().replace(/[^a-z]/g,"")+"-"+iso.slice(0,10)},o||{});
+const T={noTime:true},AP={approx:true};
+const EXTRA=[
+ // Union SG (calendrier officiel, fichier du 22/12/2026)
+ mk("Union SG","2026-12-26T20:45:00+01:00",false,"Standard de Liège","Pro League"),
+ mk("Union SG","2027-01-16T18:15:00+01:00",true,"RAAL La Louvière","Pro League"),
+ mk("Union SG","2027-01-24T16:00:00+01:00",true,"Beveren","Pro League"),
+ mk("Union SG","2027-01-31T16:00:00+01:00",false,"Zulte Waregem","Pro League"),
+ mk("Union SG","2027-02-07T16:00:00+01:00",true,"Saint-Trond","Pro League"),
+ mk("Union SG","2027-02-14T13:30:00+01:00",false,"Lommel SK","Pro League"),
+ mk("Union SG","2027-02-21T13:30:00+01:00",true,"KVC Westerlo","Pro League"),
+ mk("Union SG","2027-02-28T13:30:00+01:00",false,"Genk","Pro League"),
+ mk("Union SG","2027-03-07T18:30:00+01:00",true,"Standard de Liège","Pro League"),
+ mk("Union SG","2027-03-14T16:00:00+01:00",false,"Cercle Brugge","Pro League"),
+ mk("Union SG","2027-03-21T16:00:00+01:00",false,"OH Leuven","Pro League"),
+ mk("Union SG","2027-04-02T12:00:00+01:00",true,"Mechelen","Pro League",T),
+ mk("Union SG","2027-04-09T12:00:00+01:00",false,"RAAL La Louvière","Pro League",T),
+ mk("Union SG","2027-04-16T12:00:00+01:00",true,"Royal Antwerp FC","Pro League",T),
+ mk("Union SG","2027-04-23T12:00:00+01:00",false,"Club Brugge","Pro League",T),
+ mk("Union SG","2027-04-30T12:00:00+01:00",true,"Kortrijk","Pro League",T),
+ mk("Union SG","2027-05-07T12:00:00+01:00",false,"Anderlecht","Pro League",T),
+ mk("Union SG","2027-05-14T12:00:00+01:00",false,"Gent","Pro League",T),
+ mk("Union SG","2027-05-21T12:00:00+01:00",true,"Sporting Charleroi","Pro League",T),
+ // Saint-Trond (calendrier officiel, fichier du 22/12/2026)
+ mk("Saint-Trond","2026-12-27T13:30:00+01:00",false,"Anderlecht","Pro League"),
+ mk("Saint-Trond","2027-01-17T13:30:00+01:00",true,"Standard de Liège","Pro League"),
+ mk("Saint-Trond","2027-01-23T16:00:00+01:00",false,"OH Leuven","Pro League"),
+ mk("Saint-Trond","2027-01-31T19:15:00+01:00",true,"Mechelen","Pro League"),
+ mk("Saint-Trond","2027-02-07T16:00:00+01:00",false,"Union SG","Pro League"),
+ mk("Saint-Trond","2027-02-13T20:45:00+01:00",true,"Gent","Pro League"),
+ mk("Saint-Trond","2027-02-21T19:15:00+01:00",true,"Cercle Brugge","Pro League"),
+ mk("Saint-Trond","2027-02-28T19:15:00+01:00",false,"RAAL La Louvière","Pro League"),
+ mk("Saint-Trond","2027-03-05T20:45:00+01:00",true,"Royal Antwerp FC","Pro League"),
+ mk("Saint-Trond","2027-03-14T13:30:00+01:00",false,"Genk","Pro League"),
+ mk("Saint-Trond","2027-03-21T19:15:00+01:00",true,"Beveren","Pro League"),
+ mk("Saint-Trond","2027-04-02T12:00:00+01:00",false,"Standard de Liège","Pro League",T),
+ mk("Saint-Trond","2027-04-09T12:00:00+01:00",true,"Sporting Charleroi","Pro League",T),
+ mk("Saint-Trond","2027-04-16T12:00:00+01:00",false,"KVC Westerlo","Pro League",T),
+ mk("Saint-Trond","2027-04-23T12:00:00+01:00",false,"Lommel SK","Pro League",T),
+ mk("Saint-Trond","2027-04-30T12:00:00+01:00",true,"Anderlecht","Pro League",T),
+ mk("Saint-Trond","2027-05-07T12:00:00+01:00",false,"Zulte Waregem","Pro League",T),
+ mk("Saint-Trond","2027-05-14T12:00:00+01:00",true,"Club Brugge","Pro League",T),
+ mk("Saint-Trond","2027-05-21T12:00:00+01:00",false,"Kortrijk","Pro League",T),
+ // Trabzonspor (calendrier officiel, fichier du 22/12/2026)
+ mk("Trabzonspor","2027-01-17T14:00:00+01:00",false,"Erzurumspor Fk","Süper Lig",AP),
+ mk("Trabzonspor","2027-01-22T18:00:00+01:00",true,"Kasimpaşa","Süper Lig",AP),
+ mk("Trabzonspor","2027-01-30T17:00:00+01:00",false,"Istanbul Başakşehir Fk","Süper Lig",AP),
+ mk("Trabzonspor","2027-02-07T12:00:00+01:00",true,"Amed Sportif Faaliyetler","Süper Lig",T),
+ mk("Trabzonspor","2027-02-14T12:00:00+01:00",false,"Gençlerbirliği","Süper Lig",T),
+ mk("Trabzonspor","2027-02-21T12:00:00+01:00",true,"Tümosan Konyaspor","Süper Lig",T),
+ mk("Trabzonspor","2027-02-28T12:00:00+01:00",false,"Galatasaray","Süper Lig",T),
+ mk("Trabzonspor","2027-03-07T12:00:00+01:00",true,"Samsunspor","Süper Lig",T),
+ mk("Trabzonspor","2027-03-14T12:00:00+01:00",false,"Beşiktaş","Süper Lig",T),
+ mk("Trabzonspor","2027-03-21T12:00:00+01:00",true,"Çaykur Rizespor","Süper Lig",T),
+ mk("Trabzonspor","2027-04-04T12:00:00+01:00",false,"Gaziantep Futbol Kulübü","Süper Lig",T),
+ mk("Trabzonspor","2027-04-11T12:00:00+01:00",true,"Corendon Alanyaspor","Süper Lig",T),
+ mk("Trabzonspor","2027-04-18T12:00:00+01:00",false,"Eyüpspor","Süper Lig",T),
+ mk("Trabzonspor","2027-04-25T12:00:00+01:00",true,"Göztepe","Süper Lig",T),
+ mk("Trabzonspor","2027-05-02T12:00:00+01:00",false,"Arca Çorum Fk","Süper Lig",T),
+ mk("Trabzonspor","2027-05-09T12:00:00+01:00",true,"Fenerbahçe","Süper Lig",T),
+ mk("Trabzonspor","2027-05-16T12:00:00+01:00",false,"Kocaelispor","Süper Lig",T),
+ mk("Trabzonspor","2027-05-23T12:00:00+01:00",true,"Erzurumspor Fk","Süper Lig",T),
+ // Galatasaray (calendrier officiel, fichier du 22/12/2026)
+ mk("Galatasaray","2027-01-15T18:00:00+01:00",false,"Gaziantep Futbol Kulübü","Süper Lig",AP),
+ mk("Galatasaray","2027-01-23T14:00:00+01:00",false,"Arca Çorum Fk","Süper Lig",AP),
+ mk("Galatasaray","2027-01-31T17:00:00+01:00",true,"Erzurumspor Fk","Süper Lig",AP),
+ mk("Galatasaray","2027-02-07T12:00:00+01:00",false,"Göztepe","Süper Lig",T),
+ mk("Galatasaray","2027-02-14T12:00:00+01:00",true,"Istanbul Başakşehir Fk","Süper Lig",T),
+ mk("Galatasaray","2027-02-21T12:00:00+01:00",false,"Kocaelispor","Süper Lig",T),
+ mk("Galatasaray","2027-02-28T12:00:00+01:00",true,"Trabzonspor","Süper Lig",T),
+ mk("Galatasaray","2027-03-07T12:00:00+01:00",false,"Kasimpaşa","Süper Lig",T),
+ mk("Galatasaray","2027-03-14T12:00:00+01:00",true,"Gençlerbirliği","Süper Lig",T),
+ mk("Galatasaray","2027-03-21T12:00:00+01:00",false,"Fenerbahçe","Süper Lig",T),
+ mk("Galatasaray","2027-04-04T12:00:00+01:00",true,"Tümosan Konyaspor","Süper Lig",T),
+ mk("Galatasaray","2027-04-11T12:00:00+01:00",false,"Amed Sportif Faaliyetler","Süper Lig",T),
+ mk("Galatasaray","2027-04-18T12:00:00+01:00",false,"Samsunspor","Süper Lig",T),
+ mk("Galatasaray","2027-04-25T12:00:00+01:00",true,"Beşiktaş","Süper Lig",T),
+ mk("Galatasaray","2027-05-02T12:00:00+01:00",false,"Çaykur Rizespor","Süper Lig",T),
+ mk("Galatasaray","2027-05-09T12:00:00+01:00",true,"Eyüpspor","Süper Lig",T),
+ mk("Galatasaray","2027-05-16T12:00:00+01:00",false,"Corendon Alanyaspor","Süper Lig",T),
+ mk("Galatasaray","2027-05-23T12:00:00+01:00",true,"Gaziantep Futbol Kulübü","Süper Lig",T),
+ // Lugano (calendrier officiel, fichier du 22/12/2026)
+ mk("Lugano","2027-01-16T20:30:00+01:00",false,"BSC Young Boys","Super League"),
+ mk("Lugano","2027-01-24T16:30:00+01:00",true,"Sion","Super League"),
+ mk("Lugano","2027-01-30T18:00:00+01:00",true,"Lausanne-Sport","Super League"),
+ mk("Lugano","2027-02-07T16:30:00+01:00",false,"Servette FC","Super League"),
+ mk("Lugano","2027-02-14T14:00:00+01:00",true,"Bâle","Super League"),
+ mk("Lugano","2027-02-21T16:30:00+01:00",false,"Thoune","Super League"),
+ mk("Lugano","2027-02-28T16:30:00+01:00",true,"Grasshopper Club Zurich","Super League"),
+ mk("Lugano","2027-03-04T20:00:00+01:00",false,"Servette FC","Super League"),
+ mk("Lugano","2027-03-07T14:00:00+01:00",false,"Lausanne-Sport","Super League"),
+ mk("Lugano","2027-03-14T16:30:00+01:00",true,"Saint-Gall 1879","Super League"),
+ mk("Lugano","2027-03-21T16:30:00+01:00",true,"Vaduz","Super League"),
+ mk("Lugano","2027-04-03T20:30:00+02:00",false,"BSC Young Boys","Super League"),
+ mk("Lugano","2027-04-11T14:00:00+02:00",true,"Lucerne","Super League"),
+ mk("Lugano","2027-04-18T14:00:00+02:00",false,"Sion","Super League"),
+ mk("Lugano","2027-04-24T12:00:00+01:00",true,"Zurich","Super League",T),
+ // Sporting (calendrier officiel, fichier du 22/12/2026)
+ mk("Sporting","2026-12-22T21:45:00+01:00",true,"Estoril Praia","Liga Portugal"),
+ mk("Sporting","2026-12-29T21:45:00+01:00",false,"Benfica","Liga Portugal"),
+ mk("Sporting","2027-01-02T21:30:00+01:00",true,"Santa Clara","Liga Portugal"),
+ mk("Sporting","2027-01-16T21:30:00+01:00",true,"Estrela Amadora","Liga Portugal"),
+ mk("Sporting","2027-01-24T12:00:00+01:00",false,"Vitória SC","Liga Portugal",T),
+ mk("Sporting","2027-01-31T12:00:00+01:00",false,"Alverca","Liga Portugal",T),
+ mk("Sporting","2027-02-07T12:00:00+01:00",true,"Rio Ave FC","Liga Portugal",T),
+ mk("Sporting","2027-02-14T12:00:00+01:00",false,"CD Nacional","Liga Portugal",T),
+ mk("Sporting","2027-02-21T12:00:00+01:00",true,"Famalicão","Liga Portugal",T),
+ mk("Sporting","2027-02-28T12:00:00+01:00",false,"Arouca","Liga Portugal",T),
+ mk("Sporting","2027-03-07T12:00:00+01:00",true,"SC Braga","Liga Portugal",T),
+ mk("Sporting","2027-03-14T12:00:00+01:00",false,"Académico","Liga Portugal",T),
+ mk("Sporting","2027-03-21T12:00:00+01:00",true,"Casa Pia AC","Liga Portugal",T),
+ mk("Sporting","2027-04-04T12:00:00+01:00",false,"Moreirense FC","Liga Portugal",T),
+ mk("Sporting","2027-04-11T12:00:00+01:00",true,"Porto","Liga Portugal",T),
+ mk("Sporting","2027-04-18T12:00:00+01:00",false,"Marítimo","Liga Portugal",T),
+ mk("Sporting","2027-04-25T12:00:00+01:00",true,"Gil Vicente FC","Liga Portugal",T),
+ mk("Sporting","2027-05-02T12:00:00+01:00",false,"Estoril Praia","Liga Portugal",T),
+ mk("Sporting","2027-05-09T12:00:00+01:00",true,"Benfica","Liga Portugal",T),
+ mk("Sporting","2027-05-16T12:00:00+01:00",false,"Santa Clara","Liga Portugal",T),
+ // Club América (heures du Mexique, UTC-6, supposées)
+ mk("Club América","2027-01-09T19:00-06:00",true,"Necaxa","Liga MX",AP),
+ mk("Club América","2027-01-15T21:00-06:00",false,"Tijuana","Liga MX",AP),
+ mk("Club América","2027-01-23T19:00-06:00",true,"León","Liga MX",AP),
+ mk("Club América","2027-01-30T19:00-06:00",true,"Santos","Liga MX",AP),
+ mk("Club América","2027-02-05T21:00-06:00",false,"Puebla","Liga MX",AP),
+ mk("Club América","2027-02-13T21:00-06:00",true,"Querétaro","Liga MX",AP),
+ mk("Club América","2027-02-21T20:00-06:00",false,"Atlético San Luis","Liga MX",AP),
+ mk("Club América","2027-02-27T21:00-06:00",true,"Cruz Azul","Liga MX",AP),
+ mk("Club América","2027-03-06T19:00-06:00",true,"Atlas","Liga MX",AP),
+ mk("Club América","2027-03-13T19:00-06:00",false,"Toluca","Liga MX",AP),
+ mk("Club América","2027-03-20T17:00-06:00",false,"Pachuca","Liga MX",AP),
+ mk("Club América","2027-04-04T20:00-06:00",true,"Atlante","Liga MX",AP),
+ mk("Club América","2027-04-10T21:00-06:00",false,"Chivas","Liga MX",AP),
+ mk("Club América","2027-04-17T21:00-06:00",false,"Monterrey","Liga MX",AP),
+ mk("Club América","2027-04-24T21:00-06:00",true,"Pumas","Liga MX",AP),
+ mk("Club América","2027-05-01T21:00-06:00",false,"Santos","Liga MX",AP),
+ mk("Club América","2027-05-08T19:00-06:00",true,"Tigres","Liga MX",AP)
+];
+const FIX=FRI.concat(EXTRA).sort((a,b)=>a.t-b.t);
+const LG={"Fribourg":"Bundesliga (Allemagne)","Union SG":"Pro League (Belgique)","Kristiansund":"Eliteserien (Norvège)","Trabzonspor":"Süper Lig (Turquie)","Club América":"Liga MX (Mexique)","Lugano":"Super League (Suisse)","KuPS":"Veikkausliiga (Finlande)","Galatasaray":"Süper Lig (Turquie)","Saint-Trond":"Pro League (Belgique)","Sporting":"Liga Portugal"};
+const TEAMS=Object.keys(LG);
+
+const COMM=0.97, KEY="scf_paris_v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r2=n=>Math.round(n*100)/100;
+const eur=(n,signed)=>{const s=Math.abs(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";return signed?(n>0.004?"+":n<-0.004?"−":"")+s:(n<0?"−":"")+s};
+const od=n=>Number(n).toFixed(2).replace(".",",");
+const num=s=>{const v=parseFloat(String(s==null?"":s).replace(/\s/g,"").replace(",","."));return isFinite(v)?v:NaN};
+const fdate=t=>new Date(t).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+const ftime=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"});
+const fshort=t=>new Date(t).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+
+// ---------- Données (stockage local + sauvegarde en ligne privée)
+let all={}, stake=100, uid=null, col=null, remoteOk=false;
+const toast=m=>{const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)};
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");all=d.all||{};stake=d.stake>0?d.stake:100}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify({all,stake}))}catch(e){}}
+const live=()=>Object.values(all).filter(b=>!b.del);
+function push(doc){if(!col||!uid)return;try{const p=window.__db.doc("data/users/"+uid+"/"+doc.id).set(doc);if(p&&p.catch)p.catch(()=>{remoteOk=false;sync()})}catch(e){remoteOk=false;sync()}}
+function upsert(b){b.upd=Date.now();all[b.id]=b;saveLocal();push(b);renderTrack()}
+function remove(id){const b=all[id];if(!b)return;b.del=true;b.upd=Date.now();saveLocal();push(b);renderTrack()}
+function pushPrefs(){push({id:"prefs",kind:"prefs",stake,upd:Date.now()})}
+
+// ---------- Calculs
+function calc(action,odd,st,res){
+  const risk=r2(action==="back"?st:st*(odd-1));
+  let gain=null;
+  if(res){gain=action==="back"?(res==="F"?st*(odd-1)*COMM:-st):(res==="O"?-st*(odd-1):st*COMM);gain=r2(gain)}
+  return{risk,gain};
+}
+function verdict(F,O,st){
+  if(!(F>=1.01))return{k:"wait"};
+  if(F<2.005)return{k:"back",odd:F};
+  if(!(O>=1.01))return{k:"wait2"};
+  if(O<1.5)return{k:"none"};
+  return{k:"lay",odd:O};
+}
+
+// ---------- Écran 1 : match
+let auto=0,cur=0,lastKey=null,custom=null;
+const curMatch=()=>custom||FIX[cur];
+TEAMS.forEach(t=>{const e=document.createElement("option");e.value=t;e.textContent=t+" — "+LG[t];$("otherM").appendChild(e)});
+$("addM").onclick=()=>{$("addPanel").hidden=!$("addPanel").hidden};
+$("otherGo").onclick=()=>{const opp=$("otherOpp").value.trim(),team=$("otherM").value;if(!opp){toast("Écris le nom de l'adversaire");return}
+  custom={key:"x-"+Date.now().toString(36),team,opp,league:LG[team],custom:true};$("otherOpp").value="";$("addPanel").hidden=true;showMatch()};
+function nextIdx(){const now=Date.now();const i=FIX.findIndex(m=>m.t+3*3600e3>now);return i<0?FIX.length-1:i}
+const betOf=m=>all[m.key]&&!all[m.key].del?all[m.key]:null;
+function showMatch(){
+  const m=curMatch(),tm=m.team||"Fribourg";
+  $("vs").textContent=tm+" "+(m.custom||m.home?"–":"@")+" "+m.opp;
+  $("when").textContent=m.custom?"Match saisi à la main":fdate(m.t).replace(/^./,c=>c.toUpperCase())+(m.noTime?" · heure à confirmer":" · "+ftime(m.t)+(m.approx?" (à vérifier)":""));
+  $("mtag").textContent=m.custom?m.league:(m.md?"Journée "+m.md:m.comp)+(m.home?" · à domicile":" · à l'extérieur")+(m.web?" · trouvé sur le web, à vérifier":"");
+  $("fFlab").textContent="Cote "+tm;
+  $("prevM").disabled=!m.custom&&cur===0;$("nextM").disabled=!m.custom&&cur===FIX.length-1;
+  $("toNext").hidden=!m.custom&&cur===auto;
+  $("fOlab").textContent="Cote "+m.opp.replace(/^(Eintracht|Bayer|Borussia|VfB|RB) /,"");
+  const b=betOf(m);
+  $("fF").value=b?od(b.oddsF):"";$("fO").value=b&&b.oddsO?od(b.oddsO):"";$("fS").value=String(b?b.stake:stake).replace(".",",");
+  lastKey=m.key;updateVerdict(false);renderUpc();
+}
+function renderUpc(){
+  const now=Date.now(),it=FIX.map((m,i)=>[m,i]).filter(([m])=>m.t+3*3600e3>now).slice(0,5);
+  $("upc").innerHTML=it.length?'<div class="mute" style="margin-top:12px">Prochains matchs</div>'+it.map(([m,i])=>'<button class="up" data-i="'+i+'"><span>'+esc(m.team+" "+(m.home?"–":"@")+" "+m.opp)+'</span><small>'+esc(fshort(m.t)+(m.noTime?"":" · "+ftime(m.t)))+'</small></button>').join(""):"";
+}
+$("upc").onclick=e=>{const b=e.target.closest("button");if(!b)return;custom=null;cur=+b.dataset.i;showMatch()};
+function formVals(){return{F:num($("fF").value),O:num($("fO").value),S:num($("fS").value)}}
+function updateVerdict(save){
+  const m=curMatch(),{F,O,S}=formVals(),st=S>0?S:stake,b=betOf(m),locked=!!(b&&b.res);
+  ["fF","fO","fS"].forEach(i=>$(i).disabled=locked);
+  const v=locked?{k:b.action,odd:b.odd}:verdict(F,O,st),box=$("verdict"),sm=$("savedMsg");
+  $("fOwrap").classList.toggle("dim",!locked&&F>=1.01&&F<2.005);
+  const opp=m.opp,tm=m.team||"Fribourg";let h="";box.className="verdict "+(v.k==="back"||v.k==="lay"?v.k:"none");
+  if(v.k==="wait")h='<div class="big">Saisis la cote de '+esc(tm)+'</div><div class="mute">Le verdict apparaît tout seul.</div>';
+  else if(v.k==="wait2")h='<div class="big">Saisis la cote de '+esc(opp)+'</div><div class="mute">Cote '+esc(tm)+' à partir de 2,01 : la règle donne un Lay de l\'adversaire.</div>';
+  else if(v.k==="none")h='<div class="big">Pas de pari</div><div class="mute">Cote adversaire &lt; 1,50 : on ne parie pas.</div>';
+  else{
+    const s=locked?b.stake:st,c=calc(v.k,v.odd,s,null),gp=v.k==="back"?r2(s*(v.odd-1)*COMM):r2(s*COMM);
+    h='<div class="big">'+(v.k==="back"?"Back "+esc(tm)+" à ":"Lay "+esc(opp)+" à ")+od(v.odd)+'</div><dl><dt>Mise</dt><dd>'+eur(s)+'</dd><dt>Gain potentiel</dt><dd class="pos">'+eur(gp,true)+'</dd><dt>Risque</dt><dd class="neg">'+eur(c.risk)+'</dd></dl>';
+  }
+  box.innerHTML=h;
+  if(locked){const g=b.gain;sm.className="saved";sm.textContent="Pari réglé : "+eur(g,true)+" (corrige-le dans Suivi)";return}
+  if(!save)return;
+  clearTimeout(updateVerdict.h);updateVerdict.h=setTimeout(()=>autosave(m,v,F,O,st),450);
+  if(v.k==="back"||v.k==="lay"){sm.className="saved";sm.textContent="Enregistrement…"}else{sm.className="saved";sm.textContent=""}
+}
+function autosave(m,v,F,O,st){
+  const sm=$("savedMsg"),old=betOf(m);
+  if(old&&old.res)return;
+  if(v.k==="back"||v.k==="lay"){
+    const c=calc(v.k,v.odd,st,null);
+    const nb={id:m.key,team:m.team||"Fribourg",date:old?old.date:new Date().toISOString(),opp:m.opp,oddsF:F,oddsO:O>=1.01?O:null,action:v.k,odd:v.odd,stake:st,risk:c.risk,res:null,gain:null};
+    const same=old&&["oddsF","oddsO","action","odd","stake","risk"].every(k=>old[k]===nb[k]);
+    if(!same)upsert(nb);
+    sm.className="saved ok";sm.textContent="✓ Enregistré automatiquement";
+  }else if(v.k==="none"){
+    if(old)remove(old.id);
+    sm.className="saved";sm.textContent="Rien à enregistrer";
+  }
+}
+["fF","fO","fS"].forEach(id=>$(id).addEventListener("input",()=>{
+  if(id==="fS"){const s=num($("fS").value);if(s>0){stake=s;saveLocal();pushPrefs()}}
+  updateVerdict(true);
+}));
+$("prevM").onclick=()=>{if(custom){custom=null;showMatch()}else if(cur>0){cur--;showMatch()}};
+$("nextM").onclick=()=>{if(custom){custom=null;showMatch()}else if(cur<FIX.length-1){cur++;showMatch()}};
+$("toNext").onclick=()=>{custom=null;cur=auto;showMatch()};
+
+// ---------- Écran 2 : suivi
+const sortT=b=>{const m=FIX.find(x=>x.key===b.id);return m?m.t:new Date(b.date).getTime()};
+function spark(pts){
+  const s=$("spark");if(!pts.length){s.hidden=true;return}
+  const ys=[0].concat(pts),mn=Math.min(...ys),mx=Math.max(...ys),sp=(mx-mn)||1,W=300,H=84,p=6;
+  const X=i=>p+(W-2*p)*(ys.length===1?0:i/(ys.length-1)),Y=v=>H-p-(H-2*p)*(v-mn)/sp;
+  const last=ys[ys.length-1],col=last>=0?"var(--pos)":"var(--neg)";
+  s.innerHTML='<line x1="0" x2="'+W+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+ys.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ")+'"/>';
+  s.hidden=false;
+}
+function renderTrack(){
+  const allb=live(),gdone=allb.filter(b=>b.res),gpend=allb.filter(b=>!b.res);
+  const pr=r2(gpend.reduce((s,b)=>s+b.risk,0)),res=r2(400+gdone.reduce((s,b)=>s+b.gain,0)),ft=$("fTeam").value;
+  const bets=allb.filter(b=>!ft||(b.team||"Fribourg")===ft).sort((a,b)=>sortT(b)-sortT(a)),done=bets.filter(b=>b.res),pend=bets.filter(b=>!b.res);
+  const tot=r2(done.reduce((s,b)=>s+b.gain,0)),risked=done.reduce((s,b)=>s+b.risk,0);
+  const T=$("tTotal");T.textContent=eur(tot,true);T.className="big-total "+(tot>0.004?"pos":tot<-0.004?"neg":"");
+  const roi=risked>0?tot/risked*100:null;
+  $("kRoi").textContent=roi===null?"–":(roi>0.04?"+":"")+roi.toLocaleString("fr-FR",{maximumFractionDigits:1})+" %";
+  $("kN").textContent=done.length;$("kRes").textContent=eur(res);$("kRisk").textContent=eur(pr);
+  let c=0;spark(done.slice().sort((a,b)=>sortT(a)-sortT(b)).map(b=>c=r2(c+b.gain)));
+  const w=$("kWarn");
+  if(res-pr<0){w.hidden=false;w.textContent="Attention : le risque des paris en cours dépasse ta réserve."}
+  else if(res<400){w.hidden=false;w.textContent="Ta réserve est passée sous 400 €."}
+  else w.hidden=true;
+  const L=$("list");
+  if(!bets.length){L.innerHTML='<div class="empty">Aucun pari pour l\'instant.<br>Dès que la règle donne un Back ou un Lay, il apparaît ici tout seul.</div>';return}
+  L.innerHTML=bets.map(b=>{
+    const m=FIX.find(x=>x.key===b.id),when=m?fshort(m.t):fshort(new Date(b.date).getTime());
+    const tm=b.team||"Fribourg",what=(b.action==="back"?"Back "+esc(tm):"Lay "+esc(b.opp))+" à "+od(b.odd)+" · mise "+eur(b.stake)+" · risque "+eur(b.risk);
+    const right=b.res?'<span class="g '+(b.gain>=0?"pos":"neg")+'">'+eur(b.gain,true)+'</span>':'<span class="mute">en cours</span>';
+    let foot;
+    if(b.res)foot='<div class="acts"><button class="btn small" data-a="fix" data-id="'+esc(b.id)+'">Corriger</button></div>';
+    else foot='<div class="res3"><button class="btn pri" data-a="F" data-id="'+esc(b.id)+'">'+esc(tm)+' gagne</button><button class="btn" data-a="N" data-id="'+esc(b.id)+'">Nul</button><button class="btn" data-a="O" data-id="'+esc(b.id)+'">Adversaire gagne</button></div><div class="acts"><button class="btn small danger" data-a="del" data-id="'+esc(b.id)+'">Supprimer</button></div>';
+    return '<div class="bet"><div class="top"><div class="name">'+esc(tm)+' – '+esc(b.opp)+'</div>'+right+'</div><div class="sub">'+esc(when)+' · '+what+'</div>'+foot+'</div>';
+  }).join("");
+}
+(function(){const f=$("fTeam");[["","Toutes les équipes"]].concat(TEAMS.map(t=>[t,t])).forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;f.appendChild(o)});f.onchange=renderTrack})();
+$("list").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;const id=t.dataset.id,b=all[id];if(!b)return;
+  if(t.dataset.a==="F"||t.dataset.a==="N"||t.dataset.a==="O"){const c=calc(b.action,b.odd,b.stake,t.dataset.a);upsert({...b,res:t.dataset.a,gain:c.gain,risk:c.risk});if(lastKey===id)updateVerdict(false)}
+  else if(t.dataset.a==="fix"){upsert({...b,res:null,gain:null});if(lastKey===id)showMatch()}
+  else if(t.dataset.a==="del"){modal('<p><b>Supprimer ce pari ?</b></p><p class="mute">'+esc(b.opp)+' – cette action est définitive.</p><div class="acts"><button class="btn" id="mNo">Annuler</button><button class="btn pri" id="mYes">Supprimer</button></div>');
+    $("mNo").onclick=closeModal;$("mYes").onclick=()=>{remove(id);closeModal();if(lastKey===id)showMatch()}}
+});
+
+// ---------- Modale
+function modal(h){$("modalBox").innerHTML=h;$("modal").hidden=false}
+function closeModal(){$("modal").hidden=true}
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+
+// ---------- CSV
+const HEAD=["date","adversaire","equipe","action","cote_utilisee","cote_fribourg","cote_adversaire","mise","risque","resultat","gain","id"];
+const cn=n=>n==null?"":String(n).replace(".",",");
+function toCSV(){
+  const rows=live().sort((a,b)=>sortT(a)-sortT(b)).map(b=>[b.date,b.opp,b.team||"Fribourg",b.action,cn(b.odd),cn(b.oddsF),cn(b.oddsO),cn(b.stake),cn(b.risk),b.res||"",cn(b.gain),b.id]);
+  return "\ufeff"+[HEAD].concat(rows).map(r=>r.map(x=>{x=String(x);return /[;"\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(";")).join("\r\n");
+}
+function parseCSV(txt){
+  txt=txt.replace(/^\ufeff/,"");const first=txt.split(/\r?\n/)[0]||"",d=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?";":",";
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<txt.length;i++){const c=txt[i];
+    if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===d){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&txt[i+1]==="\n")i++;row.push(f);f="";if(row.some(x=>x!==""))rows.push(row);row=[]}
+    else f+=c}
+  row.push(f);if(row.some(x=>x!==""))rows.push(row);return rows;
+}
+function importCSV(txt){
+  const rows=parseCSV(txt);if(rows.length<2){toast("Fichier vide ou illisible");return}
+  const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+  const h=rows[0].map(norm),ix=n=>h.indexOf(n);let n=0;
+  for(const r of rows.slice(1)){
+    const g=k=>{const i=ix(k);return i<0?"":(r[i]||"").trim()};
+    const action=g("action").toLowerCase(),odd=num(g("cote_utilisee")),st=num(g("mise"));
+    if((action!=="back"&&action!=="lay")||!(odd>=1.01)||!(st>0))continue;
+    let res=g("resultat").toUpperCase();if(!["F","N","O"].includes(res))res=null;
+    const dt=new Date(g("date")),id=g("id")||("imp-"+Date.now().toString(36)+"-"+n),c=calc(action,odd,st,res),oF=num(g("cote_fribourg")),oO=num(g("cote_adversaire"));
+    all[id]={id,date:isNaN(dt)?new Date().toISOString():dt.toISOString(),opp:g("adversaire")||"?",team:g("equipe")||"Fribourg",oddsF:isFinite(oF)?oF:null,oddsO:isFinite(oO)?oO:null,action,odd,stake:st,risk:c.risk,res,gain:c.gain,upd:Date.now()};
+    push(all[id]);n++;
+  }
+  saveLocal();renderTrack();showMatch();toast(n+" pari"+(n>1?"s":"")+" importé"+(n>1?"s":""));
+}
+$("bImp").onclick=()=>$("fileImp").click();
+$("fileImp").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>importCSV(String(rd.result));rd.readAsText(f);e.target.value=""};
+$("bExp").onclick=async()=>{
+  const csv=toCSV(),name="paris-fribourg-"+new Date().toISOString().slice(0,10)+".csv";
+  let dl=null;try{dl=await window.claude.use("downloads")}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:csv});toast("Fichier prêt");return}catch(e){if(e&&e.code==="declined")return}}
+  modal('<p><b>Copie ce CSV</b></p><textarea id="csvTxt" readonly></textarea><div class="acts"><button class="btn" id="mClose">Fermer</button><button class="btn pri" id="mCopy">Copier</button></div>');
+  $("csvTxt").value=csv;$("mClose").onclick=closeModal;
+  $("mCopy").onclick=async()=>{try{await navigator.clipboard.writeText(csv);toast("Copié")}catch(e){$("csvTxt").select();toast("Sélectionné : copie-le à la main")}};
+};
+
+
+// ---------- Sauvegarde en ligne (privée, liée au compte)
+function sync(){$("syncSt").textContent=remoteOk?"☁ Sauvegarde en ligne privée active, en plus du stockage sur cet appareil.":"Sauvegarde sur cet appareil seulement (en ligne indisponible). Pense à l'export CSV."}
+function merge(snap){
+  let ch=false;const seen={};
+  snap.docs.forEach(s=>{const d=s.data();if(!d)return;seen[d.id]=1;
+    if(d.kind==="prefs"){if(d.stake>0&&d.stake!==stake&&!(document.activeElement&&document.activeElement.id==="fS")){stake=d.stake;ch=true}return}
+    const l=all[d.id];if(!l||(d.upd||0)>(l.upd||0)){all[d.id]=d;ch=true}});
+  if(!snap.metadata||!snap.metadata.fromCache){Object.values(all).forEach(b=>{if(!seen[b.id])push(b)});if(!seen.prefs)pushPrefs()}
+  if(ch){saveLocal();renderTrack();const a=document.activeElement;if(!(a&&/^f[FOS]$/.test(a.id)))showMatch()}
+}
+async function initRemote(){
+  try{
+    const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    if(!db||!user)return sync();
+    uid=await user.id();window.__db=db;col=db.collection("data/users/"+uid);
+    col.onSnapshot(s=>{remoteOk=true;sync();merge(s)},()=>{remoteOk=false;sync()});
+  }catch(e){remoteOk=false;sync()}
+}
+
+
+// ---------- Recherche automatique des matchs de championnat (web, via Claude du visiteur)
+const FKEY="scf_found_v1",DAY=864e5;
+let found={at:0,items:[]},srchBusy=false;
+function parisTs(iso){ // "2027-01-10T15:30" heure de Paris -> timestamp
+  const m=/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(iso||"");if(!m)return NaN;
+  const u=Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||12),+(m[5]||0));
+  const off=t=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",hour:"numeric",hourCycle:"h23",day:"numeric"}).formatToParts(t);const g=k=>+p.find(x=>x.type===k).value;
+    const l=new Date(t);return (g("hour")-l.getUTCHours()+(g("day")!==l.getUTCDate()?(g("day")>l.getUTCDate()?24:-24):0))*36e5};
+  let t=u-off(u);t=u-off(t);return t}
+function loadFound(){try{const d=JSON.parse(localStorage.getItem(FKEY)||"{}");found={at:+d.at||0,items:Array.isArray(d.items)?d.items:[]}}catch(e){}
+  const now=Date.now();found.items=found.items.filter(m=>m&&TEAMS.includes(m.team)&&m.t+3*3600e3>now);mergeFound()}
+function saveFound(){try{localStorage.setItem(FKEY,JSON.stringify(found))}catch(e){}}
+function mergeFound(){
+  const curKey=FIX[cur]&&FIX[cur].key;
+  const day=m=>m.team+"|"+new Date(m.t).toISOString().slice(0,10);
+  const have=new Set(FIX.filter(m=>!m.web).map(day));
+  for(let i=FIX.length-1;i>=0;i--)if(FIX[i].web)FIX.splice(i,1);
+  found.items.forEach(m=>{if(!have.has(day(m)))FIX.push(m)});
+  FIX.sort((a,b)=>a.t-b.t);
+  if(curKey){const i=FIX.findIndex(m=>m.key===curKey);if(i>=0)cur=i}
+}
+const upcomingOf=t=>FIX.filter(m=>m.team===t&&m.t+3*3600e3>Date.now()).length;
+const needSearch=()=>TEAMS.filter(t=>upcomingOf(t)===0);
+function srchUi(){
+  const n=needSearch();$("srch").hidden=false;
+  $("srchGo").disabled=srchBusy;
+  $("srchGo").textContent=srchBusy?"Recherche en cours…":"🔎 Chercher les prochains matchs de championnat";
+  if(!srchBusy&&!$("srchMsg").dataset.keep)$("srchMsg").textContent=n.length?"Sans match prévu : "+n.join(", ")+".":"";
+}
+function say(t){$("srchMsg").dataset.keep="1";$("srchMsg").textContent=t}
+async function searchFixtures(manual){
+  if(srchBusy)return;
+  const sample=await window.claude.use("sample").catch(()=>null);
+  if(!sample){if(manual)say("Recherche indisponible ici.");return}
+  let teams=manual?TEAMS.filter(t=>upcomingOf(t)<2):needSearch();
+  if(!teams.length){if(manual)say("Tous les calendriers ont déjà des matchs à venir.");return}
+  const ok=await sample.limits().then(l=>!!l.webSearch,()=>false).catch(()=>false);
+  if(!ok){if(manual)say("La recherche web n'est pas disponible dans cette vue.");return}
+  srchBusy=true;$("srchMsg").dataset.keep="";say("Recherche des matchs de championnat…");srchUi();
+  const now=new Date().toISOString().slice(0,10);
+  const prompt="Nous sommes le "+now+". Cherche sur le web le calendrier officiel de CHAMPIONNAT (league) uniquement, sans coupe nationale, sans compétition européenne, sans match amical, pour les équipes suivantes :\n"
+   +teams.map(t=>"- "+t+" ("+LG[t]+")").join("\n")
+   +"\nDonne, pour chaque équipe, ses 3 prochains matchs de championnat à partir d'aujourd'hui (ou moins s'il n'y en a pas de publiés). Pour chaque match : team (le nom exact de la liste ci-dessus), opp (adversaire), home (true si l'équipe joue à domicile), date (AAAA-MM-JJ), time (HH:MM à l'heure de Paris, ou null si l'heure n'est pas confirmée). N'invente rien : omets un match dont la date n'est pas confirmée par une source. Réponds uniquement par un tableau JSON, ex. [{\"team\":\"Lugano\",\"opp\":\"Sion\",\"home\":true,\"date\":\"2027-01-24\",\"time\":\"16:30\"}]";
+  try{
+    const arr=await sample.json(prompt,{webSearch:true,cache:{gcTime:6*36e5}});
+    const now0=Date.now(),add=[];
+    (Array.isArray(arr)?arr:[]).forEach(r=>{
+      if(!r||typeof r!=="object")return;
+      const team=String(r.team||""),opp=String(r.opp||"").replace(/[<>]/g,"").trim().slice(0,40),date=String(r.date||""),time=r.time&&/^\d{1,2}:\d{2}$/.test(String(r.time))?String(r.time).padStart(5,"0"):null;
+      if(!TEAMS.includes(team)||!opp||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+      const t=parisTs(date+"T"+(time||"12:00"));
+      if(!(t>now0&&t<now0+200*864e5))return;
+      add.push({team,t,home:r.home===true,opp,comp:"Championnat",web:true,noTime:!time,key:"w-"+team.toLowerCase().replace(/[^a-z]/g,"")+"-"+date});
+    });
+    const keep=found.items.filter(m=>!teams.includes(m.team));
+    const seen=new Set();found.items=keep.concat(add).filter(m=>!seen.has(m.key)&&seen.add(m.key));
+    found.at=Date.now();saveFound();mergeFound();
+    $("srchMsg").dataset.keep="";
+    const nb=add.length;
+    say(nb?nb+" match(s) trouvé(s) sur le web. À vérifier avant de parier.":"Aucun match de championnat publié trouvé pour l'instant.");
+  }catch(e){
+    const c=e&&e.code;
+    if(c==="not_granted"||c==="sampling_disabled"||c==="not_declared"||c==="capability_disabled")say("Recherche non autorisée sur ce compte. Ajoute les matchs à la main.");
+    else if(c==="rate_limited")say("Trop de recherches, réessaie plus tard.");
+    else if(c!=="cancelled")say("La recherche a échoué. Réessaie avec le bouton.");
+  }finally{srchBusy=false;$("srchMsg").dataset.keep="1";auto=nextIdx();if(!custom&&cur===auto||true){if(!(document.activeElement&&/^f[FOS]$/.test(document.activeElement.id))){if(!custom)cur=auto;showMatch()}}srchUi()}
+}
+$("srchGo").onclick=()=>searchFixtures(true);
+
+// ---------- Démarrage
+loadLocal();auto=cur=nextIdx();loadFound();auto=cur=nextIdx();showMatch();renderTrack();sync();srchUi();
+if(window.claude&&window.claude.use&&needSearch().length&&Date.now()-found.at>DAY)setTimeout(()=>searchFixtures(false),1500);
+if(window.claude&&window.claude.use)initRemote();
+setInterval(()=>{const n=nextIdx();if(n!==auto&&cur===auto&&!custom&&!(document.activeElement&&/^f[FOS]$/.test(document.activeElement.id))){auto=cur=n;showMatch()}else auto=n},60000);
+</script>
+</body>
+</html>
